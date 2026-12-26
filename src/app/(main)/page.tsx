@@ -5,20 +5,24 @@ import { Em, Section } from "@/components/section";
 import { ProjectCard } from "@/components/project-card";
 import { awards } from "@/data/leadership";
 import { featuredProjects } from "@/data/projects";
+import { ceta, mriStudy } from "@/data/research";
 import { links } from "@/lib/site";
 
 const currently = [
   {
-    label: "Presented CETA @ ITEA",
+    label: "First-author publication · ITEA Journal",
     detail:
-      "Independent research on ontology-grounded cyber test adequacy — presented at the ITEA Cybersecurity T&E Workshop 2026 and awarded the Min Kim Scholarship.",
-    href: "/research",
+      "How do you tell which critical scenarios a test campaign missed? Mark Mahon and I propose a way to trace each scenario back to evidence from actual tests.",
+    href: ceta.url,
+    action: "Read the article",
+    external: true,
   },
   {
-    label: "Researcher @ CASA-Goes Lab",
+    label: "MRI coil design · Lotfi Lab",
     detail:
-      "Perception and control pipelines for autonomous robots — validated across 100+ simulation runs before hardware.",
-    href: "/research",
+      "I’m studying how the position of a ceramic disk changes the electric field near an MRI coil. In 16 simulations, disk position mattered more than winding choice.",
+    href: `/research/#${mriStudy.id}`,
+    action: "Explore the study",
   },
   {
     label: "Founder @ Chronos",
@@ -55,11 +59,11 @@ export default function HomePage() {
           </Reveal>
           <Reveal delay={0.16}>
             <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
-              Where a control loop is only as good as the code running it, and
-              code has to answer to physics. Undergraduate researcher in
-              autonomous systems, founder of Chronos, and Summer 2026 engineer
-              intern at Wabtec — currently writing distributed systems in C++
-              and benchmarking infrastructure for LLMs.
+              I’m an electrical engineering student at Penn State. I design
+              circuit boards, model MRI coils in the Lotfi Lab, and study how
+              engineers can tell when they’ve tested a system thoroughly enough.
+              I’ve worked on locomotive controls at Wabtec and built Chronos, a
+              scheduling app used by 100+ people.
             </p>
           </Reveal>
           <Reveal delay={0.24}>
@@ -116,19 +120,25 @@ export default function HomePage() {
             <Reveal key={item.label} delay={i * 0.05}>
               <Link
                 href={item.href}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener noreferrer" : undefined}
                 className="group flex h-full flex-col bg-bg p-6 transition-colors hover:bg-bg-elevated md:p-7"
               >
                 <p className="flex items-center justify-between gap-2 font-mono text-[12.5px] text-fg">
                   {item.label}
-                  <ArrowUpRight
-                    size={13}
-                    aria-hidden
-                    className="text-faint transition-colors group-hover:text-accent"
-                  />
+                  {!item.action && (
+                    <ArrowUpRight size={13} aria-hidden className="text-faint group-hover:text-accent" />
+                  )}
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
                   {item.detail}
                 </p>
+                {item.action && (
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
+                    {item.action}
+                    {item.external ? <ArrowUpRight size={14} aria-hidden /> : <ArrowRight size={14} aria-hidden />}
+                  </span>
+                )}
               </Link>
             </Reveal>
           ))}
@@ -137,7 +147,7 @@ export default function HomePage() {
 
       {/* ————— Selected work ————— */}
       <Section index="02" title="Selected work">
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 lg:grid-cols-3">
           {featuredProjects.map((p, i) => (
             <Reveal key={p.slug} delay={i * 0.05}>
               <ProjectCard project={p} index={i} />

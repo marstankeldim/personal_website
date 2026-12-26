@@ -86,7 +86,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "Multisim", context: "simulation-first analog validation" },
       { name: "Digital Logic (Verilog)", context: "coursework" },
       { name: "Oscilloscope / DMM / Lab Instruments", context: "EE lab work" },
-      { name: "KiCad", context: "PCB design fundamentals" },
+      { name: "KiCad", context: "PocketQube power board schematic and PCB layout" },
     ],
   },
   {
@@ -94,6 +94,7 @@ export const skillGroups: SkillGroup[] = [
     note: "Break it in simulation before it breaks in the field.",
     skills: [
       { name: "Duckietown", context: "robotics simulation framework" },
+      { name: "Ansys HFSS", context: "MRI coil simulations, Lotfi Lab" },
       { name: "Failure-Mode Analysis", context: "100+ validation runs, CASA-Goes" },
       { name: "Discrete Event Systems", context: "DESops — automata, supervisory control" },
       { name: "Reproducible Experiments", context: "seeded, stored runs in EvalForge" },

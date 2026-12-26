@@ -1,29 +1,53 @@
 import type { ResearchArea } from "./types";
 
-export const researchAreas: ResearchArea[] = [
-  {
-    title: "Ontology-Grounded Test Adequacy (CETA)",
-    role: "Independent, solo-authored research",
-    organization: "ITEA Cybersecurity T&E Workshop 2026, Bangor Plaza Conference Center, Keyport, WA",
-    period: "Presented Sep 16, 2026",
-    body: [
-      "I authored and presented CETA (Cyber Evaluation Test Adequacy), a formal framework that recasts cyber test-and-evaluation sufficiency as a decidable question over an OWL 2 knowledge graph. Coverage in DoD cyber developmental test & evaluation is currently enumerative — techniques ticked off a matrix, requirements checked against a spreadsheet — and those counts break whenever the system model changes. The artifacts that would make traceability mechanical sit in vocabularies that don't map to each other: SysML/UAF for architecture, MITRE ATT&CK for adversary behavior, CWE/CVE for weaknesses, and criticality analyses for missions.",
-      "The framework aligns four modular OWL 2 sub-ontologies — system architecture, threat, weakness, and mission — with SWRL-style inference rules that derive every admissible attack path ending at a mission-essential function. Under its “semantic test adequacy” criterion, a test suite is adequate exactly when every such path above a criticality threshold is covered by an executable test; remaining risk becomes an explicitly enumerated gap set instead of an unexamined remainder. For gap closure, the paper proposes a retrieval-augmented LLM that suggests candidate tests but can only emit instances of declared ontology classes, so the same reasoner that found a gap checks every proposal, and malformed proposals are rejected before a human reviews them.",
-      "The paper defines a metric suite — semantic coverage ratio, gap-set cardinality, false-test rate, gap-closure rate, re-materialization time after model revision, and traceability completeness — and a staged evaluation design over open reference architectures, with four stated hypotheses and their falsification conditions. It draws on 18 references, builds on current DoD/DoW policy (Cyber DT&E Guidebook v3.0, DoW Manual 5000.103, DoD Cyber Table Top Guide v3.0), and addresses a gap DoD acknowledges: its own documents describe the existing DoD ontology, OACRA, as low technology readiness level. As the workshop's call requested, it is a concept-and-methodology paper — no empirical results are claimed.",
-    ],
-    bullets: [
-      "Awarded the Min Kim Scholarship ($2,500 + one-year ITEA membership) as the one student presenter selected from all submitted abstracts",
-      "Delivered a scripted, rehearsed 10-minute technical talk with live Q&A to a national audience of technical and policy stakeholders",
-    ],
-    tech: ["OWL 2", "SWRL", "Knowledge Graphs", "Attack-Path Analysis", "MITRE ATT&CK", "RAG", "Cyber T&E"],
+export const ceta = {
+  title: "Ontology-Grounded Test Adequacy for Cyber Developmental Test and Evaluation",
+  authors: ["Ayan Ospan", "Mark Mahon"],
+  journal: "The ITEA Journal of Test and Evaluation",
+  issue: "Volume 47, Issue 4 · December 2026",
+  url: "https://itea.org/journals/volume-47-4/ontology-grounded-test-adequacy-cyber-developmental/",
+  pdf: "https://itea.org/wp-content/uploads/2026/12/ITEA-Journal-47-4-Ontology-Grounded-Test-Adequacy.pdf",
+  doi: "10.61278/itea.47.4.1005",
+  body: [
+    "A team can check every item on a test plan and still miss a sequence of events that disrupts a critical function. I developed Cyber Evaluation Test Adequacy (CETA) to make those gaps visible.",
+    "Our framework connects a system’s components, known weaknesses, threats, and mission requirements in a knowledge graph. For each path above a chosen impact threshold, it asks what the team actually tested. It distinguishes a test of the whole path from separate tests that depend on assumptions about how the pieces fit together.",
+    "The paper proposes six metrics and a plan for evaluating the framework. A language model can suggest tests for uncovered paths. Engineers still have to review and run them before they count as evidence.",
+  ],
+  workshop: {
+    slides: "/workshop/CETA_ITEA2026_Presentation_Final.pdf",
+    paper: "/workshop/ceta_paper.pdf",
   },
+} as const;
+
+export const mriStudy = {
+  id: "mri-coils",
+  title: "MRI coil design and simulation",
+  role: "Undergraduate Researcher",
+  organization: "Lotfi Lab, Penn State",
+  advisor: "Professor Parisa Lotfi",
+  period: "September 2026–present",
+  tech: ["Ansys HFSS", "Python", "Computational electromagnetics"],
+  body: [
+    "Would changing a coil’s winding have a larger effect than moving a ceramic disk? I compared 16 models at 62 MHz, including six disk-free controls. To isolate placement, I held the coil 26 mm from the simulated load and compared fields at the same deep magnetic excitation.",
+    "Moving the disk 8 mm toward the coil reduced the 99th-percentile electric field near the surface by 15.9% for the loop and 15.3% for the spiral. Transmit efficiency fell by less than 0.8% for either winding.",
+    "Two methods of calculating the field agreed on the placement trend but diverged near the edge of the disk-free models. That leaves a separate question open. Does adding a disk improve performance over using the coil alone?",
+  ],
+  measurements: [
+    { movement: 0, loop: 111.08, spiral: 114.58 },
+    { movement: 4, loop: 101.33, spiral: 104.94 },
+    { movement: 8, loop: 93.39, spiral: 97.00 },
+  ],
+};
+
+export const researchAreas: ResearchArea[] = [
+  mriStudy,
   {
     title: "Controlling Autonomous Systems with Assurances",
     role: "Undergraduate Research Assistant",
     organization: "CASA-Goes Lab, Penn State",
-    period: "Jun 2025 — Present",
+    period: "June–July 2025",
     body: [
-      "The lab's question is the one that matters most for autonomy: not whether a robot can complete a task, but whether you can trust that it will. My work sits in the simulation-first validation loop — building perception and control pipelines for ROS-based autonomous robots and systematically breaking them before they ever touch hardware.",
+      "How reliably can a robot complete a task when its sensors are noisy? I built perception and control pipelines for ROS-based robots and tested them in simulation before hardware deployment.",
       "The workflow runs on the Duckietown framework: an image-processing pipeline finds the lane, odometry and IMU data estimate where the robot actually is, and PID control keeps it tracking. The research contribution is in the validation methodology — designing simulation environments that stress the system across dynamic scenarios and identify failure modes early.",
     ],
     bullets: [

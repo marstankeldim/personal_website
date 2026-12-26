@@ -82,6 +82,8 @@ export interface SkillGroup {
 }
 
 export interface ResearchArea {
+  id?: string;
+  advisor?: string;
   title: string;
   role?: string;
   period?: string;

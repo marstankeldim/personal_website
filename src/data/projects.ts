@@ -7,6 +7,31 @@ import type { Project } from "./types";
  */
 export const projects: Project[] = [
   {
+    slug: "pocketqube",
+    title: "PocketQube satellite power board",
+    tagline:
+      "I designed and tested the power board for our team’s PocketQube satellite, which launched aboard a SpaceX Falcon 9.",
+    period: "2023–2024",
+    status: "Completed",
+    category: "Hardware",
+    featured: true,
+    tech: ["KiCad", "Schematic capture", "PCB layout", "Board testing"],
+    summary:
+      "At Nazarbayev Intellectual School, my part of our team’s PocketQube satellite was the electrical power board. I drew the schematic and laid out the PCB in KiCad.",
+    sections: [
+      {
+        heading: "Testing the fabricated board",
+        body: [
+          "I ran tests on the fabricated board at the Airbus–QazGarysh facility. Our team reworked solder connections during testing. The board went through thermal and environmental testing before our satellite launched aboard a SpaceX Falcon 9.",
+        ],
+      },
+    ],
+    highlights: [
+      "Designed the electrical power board, including its solar input",
+      "Tested the fabricated board and worked with the team on solder rework",
+    ],
+  },
+  {
     slug: "dkvs",
     title: "DKVS",
     tagline:
@@ -58,7 +83,6 @@ export const projects: Project[] = [
     period: "2026 — Present",
     status: "Active",
     category: "AI & ML",
-    featured: true,
     tech: [
       "TypeScript",
       "Node.js",
@@ -166,7 +190,6 @@ export const projects: Project[] = [
     period: "2026",
     status: "Shipped",
     category: "Product",
-    featured: true,
     tech: [
       "Next.js 15",
       "React 19",
@@ -220,7 +243,6 @@ export const projects: Project[] = [
     period: "2026",
     status: "Shipped",
     category: "AI & ML",
-    featured: true,
     tech: [
       "Next.js",
       "React 19",
@@ -300,7 +322,6 @@ export const projects: Project[] = [
     period: "Jan 2026 — Present",
     status: "Active",
     category: "Embedded",
-    featured: true,
     tech: ["C", "STM32 HAL", "GPIO", "UART", "PWM", "SWO", "GDB", "STM32CubeIDE"],
     summary:
       "Embedded firmware in C using the STM32 HAL: GPIO interrupt-driven control, hardware timer configuration, UART, and PWM with precise floating-point duty-cycle computation at the register level — plus a live telemetry pipeline for debugging real hardware.",

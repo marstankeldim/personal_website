@@ -1,21 +1,42 @@
+import { mriStudy } from "./research";
 import type { EducationItem, ExperienceItem } from "./types";
 
 /** Professional, research, and teaching experience — newest first. */
 export const experience: ExperienceItem[] = [
   {
+    company: "Penn State Electrical Engineering",
+    role: "Undergraduate Teaching Fellow",
+    period: "Selected for Spring 2027",
+    kind: "Teaching",
+    summary:
+      "Professor Parisa Lotfi and I will work together on EE 310, Electronic Circuit Design I. I took the course in Spring 2026, when I built and tested power supplies, transistor amplifiers, and signal-conditioning circuits.",
+    bullets: [],
+  },
+  {
+    company: mriStudy.organization,
+    role: mriStudy.role,
+    period: mriStudy.period,
+    kind: "Research",
+    summary:
+      "I work with Professor Parisa Lotfi to study how MRI coil geometry and ceramic disk placement affect the electric field near the surface of a simulated load.",
+    bullets: [
+      "Compared 16 models at 62 MHz, including six controls without a disk",
+      "Found that moving the disk 8 mm toward the coil reduced the 99th-percentile surface electric field by more than 15% for both windings, with less than 0.8% loss in transmit efficiency",
+    ],
+    tech: mriStudy.tech,
+  },
+  {
     company: "Wabtec Corporation",
     role: "Engineer Intern",
-    period: "Jun 2026 — Aug 2026",
+    period: "June–August 2026",
     location: "Astana, Kazakhstan",
     kind: "Internship",
     summary:
-      "Locomotive engineering at Wabtec's LKZ facility, which assembles the ES44ACi — a 4,400 hp Evolution Series freight locomotive — for Kazakhstan's national railway.",
+      "I helped assemble the first local version of an ES44ACi locomotive auxiliary cabin and wrote the instructions for future builds. I spotted three incorrect wiring harness references and secured approval to correct the drawings. I also helped move 1,700+ test steps into Wabtec Reliance and trained 80 production testers.",
     bullets: [
       "Performed wire routing for the ES44ACi auxiliary cabin's electronic controls in Siemens NX, localizing the US hardware design to Kazakhstani specifications alongside electrical integration and controls engineers",
-      "Identified and filed an approved Product Change Request correcting 3 erroneous helper's-console harness callouts in official design documentation — catching an error that would have caused incorrect assembly on production units",
-      "Authored from-scratch assembly instructions for the first ES44ACi auxiliary cabin localization at LKZ, coordinating across technicians, sourcing, mechanical, and electrical integration engineers",
       "Authored 1,502 operator-facing HMI error messages covering the locomotive's thermal, sensor, mechanical, and electrical fault spectrum",
-      "Trained 80 testers on Wabtec's Reliance digital test platform and led the digitization of 26 chapters of commercial test plans — 1,700+ test lines — coordinating 3 other interns",
+      "Coordinated three other interns to digitize 26 chapters of commercial test plans",
     ],
     tech: ["Siemens NX", "Wabtec Reliance", "PCR Process", "Wire Harness Design"],
   },
@@ -54,7 +75,7 @@ export const experience: ExperienceItem[] = [
   {
     company: "CASA-Goes Lab, Penn State",
     role: "Undergraduate Research Assistant",
-    period: "Jun 2025 — Present",
+    period: "June–July 2025",
     location: "University Park, PA",
     kind: "Research",
     summary:

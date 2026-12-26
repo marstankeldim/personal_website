@@ -29,7 +29,7 @@ export default function ExperiencePage() {
             Places where the work had <Em>consequences</Em>.
           </>
         }
-        lede="Internships, research, a startup, and the operational jobs that taught me how teams actually run — newest first."
+        lede="Teaching, research, internships, a startup, and the operational jobs that taught me how teams actually run — newest first."
       />
 
       <div className="mx-auto max-w-6xl px-5 pb-24 md:px-8">
@@ -41,7 +41,7 @@ export default function ExperiencePage() {
                 <span
                   aria-hidden
                   className={`absolute top-1.5 -left-8 flex h-[9px] w-[9px] -translate-x-1/2 items-center justify-center rounded-full md:-left-12 ${
-                    item.period.includes("Present")
+                    /present/i.test(item.period)
                       ? "bg-accent"
                       : "border border-line-strong bg-bg"
                   }`}
@@ -66,7 +66,7 @@ export default function ExperiencePage() {
                 <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
                   {item.summary}
                 </p>
-                <ul className="mt-4 max-w-2xl space-y-2.5">
+                <ul className="mt-4 max-w-2xl space-y-2.5 empty:hidden">
                   {item.bullets.map((b) => (
                     <li
                       key={b.slice(0, 32)}

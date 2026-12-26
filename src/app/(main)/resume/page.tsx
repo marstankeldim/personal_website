@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Download } from "lucide-react";
+import { CetaCitation } from "@/components/ceta-citation";
+import { ceta, mriStudy } from "@/data/research";
 import { PageHeader } from "@/components/section";
 import { Reveal } from "@/components/reveal";
 import { education, experience } from "@/data/experience";
@@ -16,16 +18,21 @@ export const metadata: Metadata = {
 /** Condensed, print-friendly resume rendered from the same data as the site. */
 export default function ResumePage() {
   const featured = experience.filter((e) =>
-    ["Wabtec Corporation", "CASA-Goes Lab, Penn State", "Chronos", "SYNK"].includes(
-      e.company,
-    ),
+    [
+      "Penn State Electrical Engineering",
+      mriStudy.organization,
+      "Wabtec Corporation",
+      "CASA-Goes Lab, Penn State",
+      "Chronos",
+      "SYNK",
+    ].includes(e.company),
   );
 
   const resumeSkills: [string, string][] = [
     ["Languages", "C/C++ (C++20), Python, TypeScript, Java, Verilog, MATLAB"],
     ["Systems", "Raft consensus, TCP/POSIX sockets, write-ahead logging, Linux, Docker, CMake, GDB"],
     ["Embedded & Robotics", "STM32 HAL, GPIO/UART/PWM, SWO debugging, ROS, PID control, sensor fusion"],
-    ["Hardware", "Siemens NX (wire routing), analog circuit design, Multisim, oscilloscope/DMM"],
+    ["Hardware", "KiCad, Ansys HFSS, Siemens NX (wire routing), analog circuit design, Multisim, oscilloscope/DMM"],
     ["Web & Cloud", "React, Next.js, PostgreSQL/Prisma, Supabase, Cloudflare Pages/Workers, GitHub Actions"],
   ];
 
@@ -101,7 +108,7 @@ export default function ResumePage() {
                     </p>
                   </div>
                   <ul className="mt-2 space-y-1.5">
-                    {item.bullets.slice(0, 3).map((b) => (
+                    {(item.bullets.length ? item.bullets.slice(0, 3) : [item.summary]).map((b) => (
                       <li
                         key={b.slice(0, 32)}
                         className="flex gap-2.5 text-[13.5px] leading-relaxed text-muted"
@@ -115,22 +122,13 @@ export default function ResumePage() {
               ))}
             </section>
 
-            {/* Research */}
+            {/* Publications */}
             <section className="pt-8">
-              <h3 className="microlabel">Research</h3>
-              <ul className="mt-4 space-y-3">
-                <li className="text-[13.5px] leading-relaxed">
-                  <span className="font-medium text-fg">
-                    Ontology-Grounded Test Adequacy (CETA).
-                  </span>{" "}
-                  <span className="text-muted">
-                    Formal framework for cyber test adequacy over an OWL 2
-                    knowledge graph — independently authored and presented at
-                    the ITEA Cybersecurity T&amp;E Workshop 2026, Keyport, WA,
-                    Sept. 2026.
-                  </span>
-                </li>
-              </ul>
+              <h3 className="microlabel">Publications</h3>
+              <h4 className="mt-4 mb-2 font-medium">
+                <a href={ceta.url} className="hover:text-accent">{ceta.title}</a>
+              </h4>
+              <CetaCitation />
             </section>
 
             {/* Selected projects */}

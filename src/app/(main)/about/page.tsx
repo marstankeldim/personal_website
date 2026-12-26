@@ -29,7 +29,7 @@ const story: { heading: string; paragraphs: string[] }[] = [
   {
     heading: "Hardware that has to be right",
     paragraphs: [
-      "At Penn State I study electrical engineering with a minor in engineering entrepreneurship, and I gravitate toward the work where correctness is non-negotiable. In the CASA-Goes Lab I build perception and control pipelines for autonomous robots — and then try to break them, systematically, across 100+ simulation runs, before the hardware gets a chance to. At Wabtec's locomotive plant in Astana, I routed wiring for the ES44ACi's control cabin in Siemens NX and caught a documentation error that would have caused incorrect assembly on production locomotives — my first approved Product Change Request.",
+      "In the summer of 2025, I built perception and control pipelines for autonomous robots in the CASA-Goes Lab. I ran more than 100 simulations to see what happened when I added noise to the sensors. A year later at Wabtec’s locomotive plant in Astana, I routed wiring in Siemens NX and caught three incorrect harness references in the drawings for the ES44ACi auxiliary cabin. Correcting them took my first approved Product Change Request.",
       "The same instinct drives my personal projects. DKVS is a replicated key-value store written from scratch in C++20 — an original Raft implementation with a CRC-checked write-ahead log — because I wanted to understand what replication actually costs when nothing is abstracted away. EvalForge is a benchmarking platform for LLMs that refuses to report a number without a confidence interval.",
     ],
   },
@@ -53,7 +53,7 @@ export default function AboutPage() {
             <Em>feedback loops</Em>.
           </>
         }
-        lede="Engineer, builder, researcher. Electrical engineering at Penn State, class of December 2027 — researching autonomous systems, shipping my own products, and most recently interning at Wabtec."
+        lede="I study electrical engineering at Penn State with a minor in engineering entrepreneurship. These days I model MRI coils in the Lotfi Lab and study how engineers can tell which scenarios their tests missed."
       />
 
       <div className="mx-auto max-w-6xl px-5 pb-8 md:px-8">
