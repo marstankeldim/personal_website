@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Em, PageHeader, Section } from "@/components/section";
 import { Reveal } from "@/components/reveal";
 import { education } from "@/data/experience";
+import { humanLanguages } from "@/data/skills";
 
 export const metadata: Metadata = {
   title: "About",
@@ -94,7 +95,7 @@ export default function AboutPage() {
                       ["Degree", "B.S. Electrical Engineering"],
                       ["Minor", "Engineering Entrepreneurship"],
                       ["Graduating", "December 2027"],
-                      ["Languages", "English · Kazakh · Russian"],
+                      ["Languages", humanLanguages.map((lang) => lang.name).join(" · ")],
                     ].map(([k, v]) => (
                       <li
                         key={k}

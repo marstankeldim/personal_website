@@ -117,5 +117,6 @@ export const skillGroups: SkillGroup[] = [
 export const humanLanguages = [
   { name: "English", level: "Native" },
   { name: "Kazakh", level: "Native" },
-  { name: "Russian", level: "Fluent" },
+  { name: "Russian", level: "Native" },
+  { name: "Spanish", level: "Elementary" },
 ] as const;

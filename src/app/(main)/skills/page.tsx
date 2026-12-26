@@ -63,9 +63,6 @@ export default function SkillsPage() {
                 </span>
                 <h2 className="font-semibold tracking-tight">Human Languages</h2>
               </div>
-              <p className="mt-2 text-[13px] italic leading-relaxed text-faint">
-                Three languages, three writing systems.
-              </p>
               <ul className="mt-5 space-y-2.5">
                 {humanLanguages.map((lang) => (
                   <li
